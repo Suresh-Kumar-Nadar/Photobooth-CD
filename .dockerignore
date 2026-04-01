@@ -1,0 +1,33 @@
+# Dependencies
+quiz-photobooth-backend/node_modules/
+
+# Build output
+quiz-photobooth-backend/dist/
+
+# Environment variables — NEVER commit these
+quiz-photobooth-backend/.env
+quiz-photobooth-backend/.env.local
+quiz-photobooth-backend/.env.*.local
+
+# Editor
+quiz-photobooth-backend/.vscode/
+quiz-photobooth-backend/.idea/
+
+
+
+# Dependencies
+quiz-photobooth/node_modules/
+
+# Build output
+quiz-photobooth/dist/
+
+# Environment variables — NEVER commit these
+quiz-photobooth/.env
+quiz-photobooth/.env.local
+quiz-photobooth/.env.*.local
+
+# Editor
+quiz-photobooth/.vscode/
+quiz-photobooth/.idea/
+
+

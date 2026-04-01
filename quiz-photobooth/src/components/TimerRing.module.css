@@ -1,0 +1,35 @@
+.ring {
+  width: 52px;
+  height: 52px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.bg {
+  stroke: rgba(255, 255, 255, 0.07);
+}
+
+.fg {
+  stroke: var(--clr-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear, stroke 0.3s;
+}
+
+.fg.danger {
+  stroke: var(--clr-wrong);
+}
+
+.num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--clr-accent);
+}
+
+.num.danger {
+  color: var(--clr-wrong);
+}

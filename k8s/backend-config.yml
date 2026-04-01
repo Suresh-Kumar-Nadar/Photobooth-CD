@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+data:
+  AWS_REGION: "ap-south-1"
+  S3_BUCKET_NAME: "philomath-photobooth-strips"
+  FRONTEND_ORIGIN: "http://192.168.49.2:30008"

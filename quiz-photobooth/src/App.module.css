@@ -1,0 +1,24 @@
+.app {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Settings button — fully invisible to users, only opened via S key */
+.settingsBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: transparent;
+  font-size: 20px;
+  z-index: 100;
+  pointer-events: none;   /* can't be tapped on touch screen */
+  opacity: 0;
+  user-select: none;
+}

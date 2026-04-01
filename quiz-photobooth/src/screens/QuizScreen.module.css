@@ -1,0 +1,64 @@
+/* Quiz screen — vertically centered on screen */
+.container {
+  justify-content: center;
+  padding: 48px 24px;   /* equal top/bottom so it sits true center */
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.counter {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 3px;
+  color: var(--clr-muted);
+}
+
+.current {
+  font-size: 26px;
+  color: var(--clr-accent);
+}
+
+.slash {
+  font-size: 15px;
+  color: var(--clr-muted);
+}
+
+.progressBar {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 36px;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--clr-accent);
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+.question {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--clr-text);
+  margin-bottom: 32px;
+  letter-spacing: -0.2px;
+  width: 100%;
+}
+
+.options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

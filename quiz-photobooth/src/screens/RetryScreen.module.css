@@ -1,0 +1,25 @@
+.container {
+  gap: 0;
+}
+
+.icon {
+  font-size: 72px;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 4px 16px rgba(255, 69, 69, 0.3));
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 52px;
+  letter-spacing: 4px;
+  color: var(--clr-wrong);
+  margin-bottom: 14px;
+}
+
+.sub {
+  font-size: 16px;
+  color: var(--clr-muted);
+  text-align: center;
+  line-height: 1.65;
+  margin-bottom: 40px;
+}

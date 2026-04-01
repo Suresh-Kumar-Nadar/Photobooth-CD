@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+
+spec:
+  ingressClassName: nginx
+
+  rules:
+  - host: myapp.local
+    http:
+      paths:
+
+      # ✅ Backend (with rewrite)
+      - path: /api(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: backend-cluster-svc
+            port:
+              number: 8000
+
+      # ✅ Frontend (NO rewrite)
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-cluster-svc
+            port:
+              number: 8008

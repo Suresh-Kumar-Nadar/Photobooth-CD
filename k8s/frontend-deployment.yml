@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: frontend-deployment
+  labels:
+    app: frontend
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: frontend
+
+  template:
+    metadata:
+      labels:
+        app: frontend
+
+    spec:
+      containers:
+      - name: frontend-container
+        image: frontend-image:v1
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 8008
+
+        volumeMounts:
+        - name: env-config
+          mountPath: /usr/share/nginx/html/env.js   # 👈 override file
+          subPath: env.js
+
+      volumes:
+      - name: env-config
+        configMap:
+          name: frontend-env

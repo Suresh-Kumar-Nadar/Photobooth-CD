@@ -1,0 +1,20 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.corner {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-color: var(--clr-accent);
+  border-style: solid;
+  border-width: 0;
+}
+
+.tl { top: 18px; left: 18px; border-top-width: 3px;    border-left-width: 3px;  border-top-left-radius:     4px; }
+.tr { top: 18px; right: 18px; border-top-width: 3px;   border-right-width: 3px; border-top-right-radius:    4px; }
+.bl { bottom: 18px; left: 18px; border-bottom-width: 3px; border-left-width: 3px;  border-bottom-left-radius:  4px; }
+.br { bottom: 18px; right: 18px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 4px; }

@@ -1,0 +1,291 @@
+/* ── Screen ───────────────────────────────────────────────── */
+.screen {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0 20px;
+}
+
+.header { padding: 0 24px; text-align: center; margin-bottom: 10px; }
+.title  { font-family: var(--font-display); font-size: 38px; letter-spacing: 5px; color: var(--clr-accent); margin-bottom: 2px; }
+.sub    { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--clr-muted); }
+
+/*
+  ── Frame container ───────────────────────────────────────────
+  Matches overlay.png ratio exactly (1080 × 1920).
+  max-height keeps controls visible on small screens.
+*/
+.frameContainer {
+  position: relative;
+  width: 90%;
+  aspect-ratio: 1080 / 1920;
+  flex-shrink: 0;
+  max-height: 72vh;
+  max-width: calc(72vh * (1080 / 1920));
+}
+
+/*
+  ── Camera hole ───────────────────────────────────────────────
+  Pixel-measured from overlay.png (1080×1920):
+    black hole: top=33 left=28 w=1023 h=1595
+  As % of full image size:
+    top=1.72%  left=2.59%  w=94.72%  h=83.07%
+
+  NO border-radius — the overlay PNG itself provides the rounded
+  corners of the photo frame. The hole must be a hard rectangle
+  so there's no clipping mismatch between live/countdown/preview.
+*/
+.videoHole {
+  position: absolute;
+  top:    1.72%;
+  left:   2.59%;
+  width:  94.72%;
+  height: 83.07%;
+  overflow: hidden;
+  background: #000;
+  border-radius: 0;          /* ← hard rectangle, no rounding */
+  z-index: 1;
+}
+
+/* Rotated video — sized dynamically via inline style from onCameraReady */
+.video {
+  position: absolute;
+  top:  50%;
+  left: 50%;
+  object-fit: cover;
+  width:  155.9%;
+  height: 100%;
+  transform: translate(-50%, -50%) rotate(90deg) scaleX(-1);
+  transform-origin: center center;
+  display: block;
+}
+
+/*
+  ── Captured preview ──────────────────────────────────────────
+  Fills the ENTIRE frameContainer (same as the saved JPEG which
+  includes the Dove border area). No border-radius here — the
+  PNG frame image handles its own rounded corners visually.
+*/
+.previewImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  border-radius: 0;          /* ← match the hole, no extra rounding */
+  z-index: 2;
+}
+
+.canvas { display: none; }
+
+/*
+  ── Frame PNG ─────────────────────────────────────────────────
+  Covers entire frameContainer. Transparent hole in PNG reveals
+  the video beneath. z-index above video, below countdown.
+*/
+.overlayImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  z-index: 10;
+}
+
+/*
+  ── Countdown overlay ─────────────────────────────────────────
+  Positioned identically to .videoHole so the dim bg + number
+  align with the camera feed area. Same coords, NO border-radius.
+*/
+.countdownOverlay {
+  position: absolute;
+  top:    1.72%;
+  left:   2.59%;
+  width:  94.72%;
+  height: 83.07%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.45);
+  z-index: 20;
+  border-radius: 0;          /* ← match hole exactly */
+}
+
+.countdownNum {
+  font-family: var(--font-display);
+  font-size: 90px;
+  color: var(--clr-accent);
+  text-shadow: 0 0 60px rgba(255,210,0,0.5);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* Status banners */
+.statusBanner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #111;
+  color: var(--clr-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 20px;
+  z-index: 5;
+  line-height: 1.6;
+}
+.camIcon { font-size: 36px; }
+
+/* ── Controls ─────────────────────────────────────────────── */
+.controls {
+  width: 90%;
+  max-width: calc(72vh * (1080 / 1920));
+  padding: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.captureBtn {
+  width: 66px; height: 66px;
+  border-radius: 50%;
+  background: var(--clr-accent);
+  border: 5px solid rgba(255,255,255,0.14);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.captureBtn::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--clr-bg);
+}
+.captureBtn:hover:not(:disabled) { transform: scale(1.07); box-shadow: 0 0 32px rgba(255,210,0,0.4); }
+.captureBtn:disabled { opacity: 0.35; cursor: default; }
+
+.actionRow { display: flex; gap: 12px; width: 100%; }
+.printBtn  { flex: 1; font-size: 15px !important; }
+.retakeBtn { flex: 1; font-size: 15px; }
+
+.printingSpinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--clr-muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid rgba(255,210,0,0.2);
+  border-top-color: var(--clr-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.errorMsg {
+  font-size: 12px;
+  color: var(--clr-wrong);
+  text-align: center;
+}
+
+/* ── Score badge ─── */
+.passed { color: var(--clr-accent); }
+.failed { color: var(--clr-muted); }
+
+/* ── QR Screen ───────────────────────────────────────────── */
+.qrScreen {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 32px 40px;
+  text-align: center;
+  gap: 0;
+}
+
+.qrTitle {
+  font-family: var(--font-display);
+  font-size: 40px;
+  letter-spacing: 3px;
+  color: var(--clr-accent);
+  line-height: 1.15;
+  margin-bottom: 28px;
+}
+
+.qrWrapper {
+  background: #fff;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 0 60px rgba(255,210,0,0.25);
+  margin-bottom: 20px;
+}
+
+.qrImage {
+  width: 220px;
+  height: 220px;
+  display: block;
+  border-radius: 8px;
+}
+
+.qrSub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 32px;
+  letter-spacing: 0.5px;
+}
+
+.qrCountdownRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.qrCountdownRing {
+  position: relative;
+  width: 64px; height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qrSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+}
+
+.qrCountdownNum {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--clr-accent);
+  position: relative;
+  z-index: 1;
+}
+
+.qrCountdownLabel {
+  font-size: 12px;
+  color: var(--clr-muted);
+  letter-spacing: 1px;
+}

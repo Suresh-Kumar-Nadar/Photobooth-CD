@@ -1,0 +1,25 @@
+{
+  "name": "Quiz Photobooth",
+  "short_name": "QuizBooth",
+  "description": "Quiz game with photobooth — answer questions then take your photo!",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0a0a0f",
+  "theme_color": "#ffd200",
+  "categories": ["entertainment", "games"],
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

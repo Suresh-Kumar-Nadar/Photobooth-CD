@@ -1,0 +1,213 @@
+/* ── RESET & BASE ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --clr-bg:        #0a0a0f;
+  --clr-surface:   #13131a;
+  --clr-border:    rgba(255, 255, 255, 0.09);
+  --clr-accent:    #ffd200;
+  --clr-accent-hi: #ffe74d;
+  --clr-correct:   #00dc64;
+  --clr-wrong:     #ff4545;
+  --clr-text:      #ffffff;
+  --clr-muted:     rgba(255, 255, 255, 0.35);
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  --max-w: 480px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--clr-bg);
+  font-family: var(--font-body);
+  color: var(--clr-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ambient glow layer behind everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%,  rgba(255, 210, 0, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 100%, rgba(255, 100, 50, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 3px;
+}
+
+/* ── SHARED LAYOUT HELPERS ───────────────────────────────────── */
+.screen {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+/* ── SHARED BUTTON STYLES ────────────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  padding: 18px;
+  background: var(--clr-accent);
+  color: var(--clr-bg);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  background: var(--clr-accent-hi);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(255, 210, 0, 0.28);
+}
+
+.btn-ghost {
+  padding: 16px 20px;
+  background: transparent;
+  color: var(--clr-muted);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover {
+  color: var(--clr-text);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── COUNTDOWN CIRCLE ────────────────────────────────────────── */
+.countdown-circle {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 210, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 42px;
+  color: var(--clr-accent);
+}
+
+/* ── KEYFRAMES ───────────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.06); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.35s ease forwards;
+}
+
+/* ══════════════════════════════════════════════════════
+   KIOSK LOCKDOWN
+   ══════════════════════════════════════════════════════ */
+
+/* No text selection anywhere */
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent; /* no grey flash on touch */
+}
+
+/* No image dragging */
+img, video {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;  /* images/video can't be long-pressed */
+}
+
+/* Buttons still need pointer events */
+button {
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* prevent double-tap zoom on buttons */
+}
+
+/* Inputs in settings still need selection */
+input {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+  pointer-events: auto;
+}
+
+/* Prevent pull-to-refresh and overscroll */
+html, body {
+  overscroll-behavior: none;
+  overflow: hidden;
+  touch-action: none;  /* handled per-element */
+  height: 100%;
+}
+
+/* The scrollable content area re-enables vertical touch */
+#root {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  touch-action: pan-y; /* only allow vertical pan, no zoom */
+}
+
+body {
+}
+
+/* ── Swipe-down indicator at top ──────────────────────
+   Subtle pill at top of screen — hints the swipe gesture */
+body::after {
+  content: '';
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 9999;
+  pointer-events: none;
+}
